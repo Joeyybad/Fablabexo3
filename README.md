@@ -1,5 +1,7 @@
 # API FabLab
 
+![CI](https://github.com/votre-compte/fablab-api/actions/workflows/ci.yml/badge.svg)
+
 API de prêt de matériel du FabLab associatif : imprimantes 3D, découpeuse laser, perceuses, ponceuses.
 Spring Boot, Java 17, Maven, PostgreSQL et Flyway.
 
