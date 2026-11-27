@@ -1,0 +1,25 @@
+# Exo.3, première partie : à compléter (les TODO).
+# L'API et sa base PostgreSQL, pour le poste du développeur : jamais pour la production.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fablab
+      POSTGRES_USER: fablab
+      POSTGRES_PASSWORD: fablab        # poste de développement seulement
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "fablab"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      # TODO : DB_URL, DB_USER et DB_PASSWORD (voir src/main/resources/application.properties)
+      #        Attention : dans compose, la base s'appelle db, pas localhost.
+      DB_URL: jdbc:postgresql://TODO:5432/fablab
+      DB_USER: TODO
+      DB_PASSWORD: TODO
+    # TODO : ne démarrer l'API qu'une fois la base prête
+    #        depends_on, avec condition: service_healthy

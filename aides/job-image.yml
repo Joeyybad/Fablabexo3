@@ -1,0 +1,32 @@
+# Exo.3, étape 4 : le job qui publie l'image sur GHCR.
+# À recopier tel quel à la fin de .github/workflows/ci.yml, sous jobs:, au même niveau que test et package
+# (deux espaces avant « image: »). Rien à adapter : le nom de l'image vient du compte GitHub.
+# Puis : git add, git commit, git push sur main, et regarder l'onglet Actions, puis Packages.
+
+  image:
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/fablab-api
+          tags: |
+            type=sha
+            type=semver,pattern={{version}}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

@@ -1,0 +1,12 @@
+# Exo.3, seconde partie : à compléter (les TODO).
+apiVersion: v1
+kind: Service
+metadata:
+  name: fablab-api
+spec:
+  type: LoadBalancer               # sur Docker Desktop : publié sur localhost
+  selector:
+    app: TODO                      # le label des pods du Deployment
+  ports:
+    - port: 8081                   # l'API répondra sur localhost:8081
+      targetPort: TODO             # le port du conteneur
