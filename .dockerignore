@@ -1,2 +1,8 @@
 target/
 .git/
+.github/
+.idea/
+*.iml
+.env
+compose.yaml
+k8s/

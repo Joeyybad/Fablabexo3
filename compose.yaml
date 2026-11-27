@@ -20,5 +20,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/fablab
       SPRING_DATASOURCE_USERNAME: fablab
       SPRING_DATASOURCE_PASSWORD: fablab
+      DB_URL: jdbc:postgresql://TODO:5432/fablab
+      DB_USER: TODO
+      DB_PASSWORD: TODO
     depends_on:
-      db: { condition: service_healthy }
+      db: {condition: service_healthy}
